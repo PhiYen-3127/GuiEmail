@@ -8,16 +8,16 @@ namespace GuiEmail;
 
 public class MainForm : Form
 {
-    private readonly TextBox txtName = new() { Text = "Nguyễn Văn An" };
+    private readonly TextBox txtName = new() { Text = "Hồ Phi Yến" };
     private readonly TextBox txtEmail = new();
     private readonly TextBox txtAppPassword = new() { UseSystemPasswordChar = true };
     private readonly TextBox txtTo = new();
-    private readonly TextBox txtSubject = new() { Text = "Thông báo học phí học kỳ 1" };
+    private readonly TextBox txtSubject = new() { Text = "Thông báo lịch thi học kỳ 1" };
     private readonly TextBox txtBody = new()
     {
         Multiline = true,
         ScrollBars = ScrollBars.Vertical,
-        Text = "Chào em,\r\n\r\nThầy gửi em bảng điểm đính kèm. Chúc em học tốt!\r\n\r\n.\r\nDòng trên chỉ có một dấu chấm (kiểm tra dot-stuffing)."
+        Text = "Chào em,\r\n\r\nThầy gửi em bảng lịch thi đính kèm. Chúc em học tốt!\r\n\r\n."
     };
     private readonly ListBox lstFiles = new() { Height = 60 };
     private readonly Button btnAttach = new() { Text = "Đính kèm...", AutoSize = true };
@@ -131,7 +131,6 @@ public class MainForm : Form
             thu.Body = than.ToMessageBody();
 
             // 2. Gửi qua Gmail, cổng 587 + STARTTLS.
-            //    RedactSecrets = false để log hiện đủ AUTH (phục vụ bài nộp) -> nhớ che mật khẩu khi chụp ảnh.
             var logger = new ProtocolLogger(logStream, true) { RedactSecrets = false };
             using (var may = new SmtpClient(logger))
             {
@@ -152,7 +151,7 @@ public class MainForm : Form
         {
             string log = Encoding.UTF8.GetString(logStream.ToArray());
             txtLog.Text = log.Replace("\r\n", "\n").Replace("\n", "\r\n");
-            try { File.WriteAllText("smtp-log.txt", log); } catch { /* bỏ qua */ }
+            try { File.WriteAllText("smtp-log.txt", log); } catch { }
             btnSend.Enabled = true;
         }
     }
